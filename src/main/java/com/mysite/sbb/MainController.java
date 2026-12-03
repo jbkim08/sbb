@@ -7,9 +7,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @Controller
 public class MainController {
 
-    @RequestMapping("/sbb")
-    @ResponseBody
+    @RequestMapping("/")
     public String index(){
-        return "index";
+        return "redirect:/question/list";
     }
 }
