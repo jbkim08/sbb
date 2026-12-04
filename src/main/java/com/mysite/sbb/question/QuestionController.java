@@ -1,12 +1,17 @@
 package com.mysite.sbb.question;
 
+import com.mysite.sbb.answer.AnswerForm;
+import com.mysite.sbb.user.SiteUser;
+import com.mysite.sbb.user.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @Controller
@@ -14,16 +19,19 @@ import java.util.List;
 public class QuestionController {
     @Autowired
     private QuestionService qService;
+    @Autowired
+    private UserService uService;
 
     @GetMapping("/list")
-    public String list(Model model){
-        List<Question> qList = qService.getList();
-        model.addAttribute("qList", qList);
+    public String list(Model model, @RequestParam(value = "page", defaultValue = "0") int page){
+        Page<Question> paging = qService.getList(page);
+        model.addAttribute("paging", paging);
         return "question_list";
     }
 
     @GetMapping("/detail/{id}")
-    public String detail(Model model, @PathVariable("id") Integer id) {
+    public String detail(Model model, @PathVariable("id") Integer id,
+                         AnswerForm answerForm) {
         //DB에서 id 질문 조회
         Question question = qService.getQuestion(id);
         model.addAttribute("question", question);
@@ -31,7 +39,19 @@ public class QuestionController {
     }
     // 질문 작성 폼
     @GetMapping("/create")
-    public String questionCreate() {
+    public String questionCreate(QuestionForm questionForm) {
         return "question_form";
+    }
+    // 새 질문 입력
+    @PostMapping("/create")
+    public String questionCreate(@Valid QuestionForm questionForm, BindingResult result,
+                                 Principal principal) {
+
+        if(result.hasErrors()){
+            return "question_form"; //되돌아감.
+        }
+        SiteUser siteUser = this.uService.getUser(principal.getName());
+        qService.create(questionForm.getSubject(), questionForm.getContent(), siteUser);
+        return "redirect:/question/list"; // 질문 저장후 질문목록으로 이동
     }
 }
