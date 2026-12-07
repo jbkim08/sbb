@@ -39,4 +39,8 @@ public class AnswerService {
         answer.setModifyDate(LocalDateTime.now());
         this.aRepo.save(answer);
     }
+    // 답변을 삭제하기
+    public void delete(Answer answer) {
+        this.aRepo.delete(answer);
+    }
 }
