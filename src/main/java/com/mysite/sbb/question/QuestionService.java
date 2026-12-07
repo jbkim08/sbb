@@ -57,4 +57,9 @@ public class QuestionService {
     public void delete(Question question) {
         this.qRepo.delete(question);
     }
+    // 질문 추천하기
+    public void vote(Question question, SiteUser siteUser) {
+        question.getVoter().add(siteUser); //set리스트에 유저추가
+        this.qRepo.save(question);
+    }
 }

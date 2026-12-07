@@ -97,4 +97,13 @@ public class QuestionController {
         this.qService.delete(question);
         return "redirect:/";
     }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/vote/{id}")
+    public String questionVote(Principal principal, @PathVariable("id") Integer id) {
+        Question question = this.qService.getQuestion(id);
+        SiteUser siteUser = this.uService.getUser(principal.getName());
+        this.qService.vote(question, siteUser);
+        return String.format("redirect:/question/detail/%s", id);
+    }
 }

@@ -43,4 +43,9 @@ public class AnswerService {
     public void delete(Answer answer) {
         this.aRepo.delete(answer);
     }
+    // 답변을 추천하기
+    public void vote(Answer answer, SiteUser siteUser) {
+        answer.getVoter().add(siteUser);
+        this.aRepo.save(answer);
+    }
 }
