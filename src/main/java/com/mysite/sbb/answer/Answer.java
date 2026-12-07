@@ -20,6 +20,7 @@ public class Answer {
     private String content;
 
     private LocalDateTime createDate;
+    private LocalDateTime modifyDate; //수정일자
 
     @ManyToOne  //외래키 설정
     private Question question;

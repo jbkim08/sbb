@@ -22,7 +22,8 @@ public class Question {
     @Column(columnDefinition = "TEXT")
     private String content;
 
-    private LocalDateTime createDate;
+    private LocalDateTime createDate; //작성일자
+    private LocalDateTime modifyDate; //수정일자
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE)
     private List<Answer> answerList;
