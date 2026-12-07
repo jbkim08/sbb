@@ -53,4 +53,8 @@ public class QuestionService {
         question.setModifyDate(LocalDateTime.now());
         this.qRepo.save(question);
     }
+    // 질문 삭제하기
+    public void delete(Question question) {
+        this.qRepo.delete(question);
+    }
 }
